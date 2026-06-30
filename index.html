@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICFS &mdash; Future Intelligence Certification™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ───────────────────────────────────── */
+:root {
+  --ink:    #0E0814;
+  --plum:   #3B0764;
+  --grape:  #5B21B6;
+  --violet: #7C3AED;
+  --fog:    #F4F1EE;
+  --bone:   #EAE5DF;
+  --white:  #FAFAF9;
+  --mid:    #8B7FA8;
+  --rule:   rgba(14,8,20,.10);
+  --rule-l: rgba(244,241,238,.14);
+}
+
+/* ── RESET ────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--fog);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ──────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(244,241,238,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-id {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-badge {
+  width: 32px; height: 32px;
+  background: var(--plum);
+  display: grid; place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--fog); letter-spacing: .02em;
+}
+.nav-name {
+  font-size: 12px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--plum);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-size: 12px; letter-spacing: .05em;
+  color: rgba(14,8,20,.45);
+  transition: color .2s;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--plum); }
+.nav-links .pill {
+  padding: 8px 20px;
+  border: 1px solid var(--plum);
+  color: var(--plum) !important;
+  letter-spacing: .08em;
+  transition: all .2s;
+}
+.nav-links .pill:hover {
+  background: var(--plum); color: var(--fog) !important;
+}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  padding-top: 64px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+.hero-body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-text {
+  padding: 80px 64px 80px 80px;
+  border-right: 1px solid var(--rule);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 64px;
+}
+.hero-eyebrow-rule { width: 28px; height: 1px; background: var(--mid); }
+.hero-eyebrow span {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--mid);
+}
+.hero-hl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 8vw, 120px);
+  font-weight: 300;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  margin-bottom: auto;
+}
+.hero-hl em {
+  font-style: italic; color: var(--plum);
+}
+.hero-foot {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding-top: 64px;
+}
+.hero-sub {
+  font-size: 16px; line-height: 1.65; font-weight: 400;
+  color: rgba(14,8,20,.5);
+  max-width: 400px;
+}
+.hero-cta {
+  display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+}
+.btn-main {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--plum);
+  color: var(--fog);
+  font-size: 12px; font-weight: 500; letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+.btn-main:hover { background: var(--grape); }
+.btn-line {
+  font-size: 12px; color: rgba(14,8,20,.4);
+  letter-spacing: .06em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-line span { font-size: 16px; }
+
+/* Hero sidebar */
+.hero-side {
+  display: flex; flex-direction: column;
+}
+.hero-stat {
+  flex: 1;
+  padding: 40px 36px;
+  border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background .25s;
+}
+.hero-stat:last-child { border-bottom: none; }
+.hero-stat:hover { background: var(--plum); }
+.hero-stat:hover .stat-n,
+.hero-stat:hover .stat-l { color: var(--fog); }
+.stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 600; line-height: 1;
+  letter-spacing: -.03em; color: var(--ink);
+  transition: color .25s;
+}
+.stat-l {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mid); transition: color .25s;
+}
+
+/* Hero bottom band */
+.hero-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.band-item {
+  padding: 24px 32px;
+  border-right: 1px solid var(--rule);
+  display: flex; align-items: center; gap: 12px;
+}
+.band-item:last-child { border-right: none; }
+.band-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--violet); flex-shrink: 0;
+}
+.band-item span {
+  font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(14,8,20,.45);
+}
+
+/* ── PROBLEM ─────────────────────────────────── */
+.section {
+  padding: 120px 80px;
+}
+.section.dark {
+  background: var(--plum);
+  color: var(--fog);
+}
+.section.mid { background: var(--bone); }
+.section.light { background: var(--white); }
+.section.fog { background: var(--fog); }
+
+.sec-label {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 72px;
+}
+.sec-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; font-weight: 400;
+  color: var(--mid);
+}
+.sec-rule { flex: 1; height: 1px; background: var(--rule); }
+.dark .sec-rule { background: var(--rule-l); }
+.sec-tag {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--mid);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.split.wide { grid-template-columns: 3fr 2fr; }
+.split.narrow { grid-template-columns: 2fr 3fr; }
+
+.sec-hl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 4.5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.dark .sec-hl { color: var(--fog); }
+.sec-hl em { font-style: italic; color: var(--plum); }
+.dark .sec-hl em { color: rgba(244,241,238,.45); }
+
+.sec-body {
+  display: flex; flex-direction: column; gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.dark .sec-body { border-color: var(--rule-l); }
+
+.point {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.dark .point { border-color: var(--rule-l); }
+.point-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; color: var(--mid); font-weight: 400;
+  padding-top: 2px;
+}
+.point h3 {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px; letter-spacing: .01em;
+}
+.dark .point h3 { color: var(--fog); }
+.point p {
+  font-size: 14px; line-height: 1.65; font-weight: 400;
+  color: rgba(14,8,20,.5);
+}
+.dark .point p { color: rgba(244,241,238,.45); }
+
+/* ── FULL BLEED QUOTE ─────────────────────────── */
+.quote-block {
+  background: var(--ink);
+  padding: 100px 80px;
+  display: flex; flex-direction: column;
+  gap: 32px;
+  position: relative; overflow: hidden;
+}
+.quote-block::before {
+  content: '\201C';
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 600px; line-height: .7;
+  top: -60px; left: 40px;
+  color: rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.q-tag {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(244,241,238,.3);
+}
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--fog);
+  max-width: 900px;
+}
+.q-text em { font-style: italic; color: rgba(124,58,237,.8); }
+
+/* ── PROGRAM LEVELS ──────────────────────────── */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin-top: 72px;
+}
+.level {
+  padding: 48px 40px;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  background: var(--white);
+  transition: background .3s;
+  cursor: default;
+}
+.level:last-child { border-right: none; }
+.level:hover { background: var(--plum); }
+.level:hover .lv-num { color: rgba(244,241,238,.06); }
+.level:hover .lv-badge { background: rgba(244,241,238,.12); color: var(--fog); }
+.level:hover .lv-name { color: var(--fog); }
+.level:hover .lv-range { color: rgba(244,241,238,.4); }
+.level:hover .lv-desc { color: rgba(244,241,238,.55); }
+.level:hover .lv-feat { color: rgba(244,241,238,.45); border-color: rgba(244,241,238,.1); }
+.level:hover .lv-feat::before { color: rgba(124,58,237,.8); }
+
+.lv-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px; font-weight: 300; line-height: 1;
+  color: var(--bone); letter-spacing: -.04em;
+  margin-bottom: -20px;
+  transition: color .3s;
+}
+.lv-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--bone);
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--plum); margin-bottom: 20px;
+  transition: all .3s;
+}
+.lv-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px; letter-spacing: -.01em;
+  transition: color .3s;
+}
+.lv-range {
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 24px;
+  transition: color .3s;
+}
+.lv-desc {
+  font-size: 14px; line-height: 1.65; font-weight: 400;
+  color: rgba(14,8,20,.55); margin-bottom: 28px;
+  transition: color .3s;
+}
+.lv-feats { display: flex; flex-direction: column; }
+.lv-feat {
+  font-size: 13px; color: rgba(14,8,20,.45);
+  padding: 10px 0 10px 18px;
+  border-top: 1px solid var(--rule);
+  position: relative;
+  transition: all .3s;
+}
+.lv-feat::before {
+  content: '/';
+  position: absolute; left: 0;
+  color: var(--mid); font-size: 12px;
+  transition: color .3s;
+}
+
+/* ── BENEFITS TABS ─────────────────────────────── */
+.tabs-wrap {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border: 1px solid var(--rule-l);
+  margin-top: 72px;
+}
+.tab-nav {
+  border-right: 1px solid var(--rule-l);
+  display: flex; flex-direction: column;
+}
+.tab-btn {
+  padding: 32px 28px;
+  background: none; border: none;
+  border-bottom: 1px solid var(--rule-l);
+  text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  position: relative;
+  transition: background .2s;
+}
+.tab-btn:last-child { border-bottom: none; }
+.tab-btn:hover { background: rgba(244,241,238,.06); }
+.tab-btn.active { background: rgba(244,241,238,.08); }
+.tab-btn.active::after {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0; width: 2px;
+  background: rgba(124,58,237,.7);
+}
+.tb-label {
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(244,241,238,.3);
+}
+.tb-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 400; color: rgba(244,241,238,.55);
+  letter-spacing: -.01em;
+  transition: color .2s;
+}
+.tab-btn.active .tb-title,
+.tab-btn:hover .tb-title { color: var(--fog); }
+
+.tab-panel {
+  display: none;
+  padding: 56px 60px;
+}
+.tab-panel.active { display: block; }
+.tp-hl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 300; line-height: 1.1;
+  letter-spacing: -.02em; color: var(--fog);
+  margin-bottom: 20px;
+}
+.tp-desc {
+  font-size: 15px; line-height: 1.7; color: rgba(244,241,238,.5);
+  font-weight: 400; max-width: 520px; margin-bottom: 44px;
+}
+.tp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule-l);
+  border: 1px solid var(--rule-l);
+}
+.tp-item {
+  background: rgba(59,7,100,.6);
+  padding: 28px 28px;
+  transition: background .2s;
+}
+.tp-item:hover { background: rgba(91,33,182,.3); }
+.tp-item strong {
+  display: block; font-size: 14px; font-weight: 600;
+  color: var(--fog); margin-bottom: 6px;
+}
+.tp-item p {
+  font-size: 13px; line-height: 1.6; color: rgba(244,241,238,.45);
+}
+
+/* ── INCLUSIONS ─────────────────────────────── */
+.inclusion-list {
+  border-top: 1px solid var(--rule);
+}
+.incl {
+  display: grid; grid-template-columns: 20px 1fr;
+  gap: 16px; align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.incl-tick {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--plum);
+  display: grid; place-items: center;
+  font-size: 9px; color: var(--fog);
+  margin-top: 2px;
+}
+.incl strong {
+  display: block; font-size: 14px; font-weight: 600;
+  color: var(--ink); margin-bottom: 3px;
+}
+.incl p {
+  font-size: 13px; line-height: 1.55; color: rgba(14,8,20,.45);
+}
+
+/* ── PROCESS ─────────────────────────────────── */
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule); margin-top: 72px;
+}
+.step {
+  padding: 48px 36px;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  transition: background .25s;
+}
+.step:last-child { border-right: none; }
+.step:hover { background: rgba(59,7,100,.04); }
+.step-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 300; color: var(--bone);
+  line-height: 1; margin-bottom: 24px;
+  letter-spacing: -.03em;
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: var(--ink);
+  margin-bottom: 12px; letter-spacing: -.01em;
+}
+.step-desc {
+  font-size: 13px; line-height: 1.65; color: rgba(14,8,20,.5);
+}
+.step-connector {
+  position: absolute; right: -1px; top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px; background: var(--plum);
+  border-radius: 50%; z-index: 2;
+}
+.step:last-child .step-connector { display: none; }
+
+/* ── CREDENTIALS ─────────────────────────────── */
+.creds {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.cred {
+  padding: 48px 40px;
+  border-right: 1px solid var(--rule);
+  transition: background .25s;
+}
+.cred:last-child { border-right: none; }
+.cred:hover { background: var(--white); }
+.cred-icon {
+  width: 40px; height: 40px;
+  border: 1px solid var(--rule);
+  display: grid; place-items: center;
+  font-size: 17px; margin-bottom: 18px;
+}
+.cred-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600; color: var(--ink);
+  margin-bottom: 8px;
+}
+.cred-desc {
+  font-size: 13px; line-height: 1.6; color: rgba(14,8,20,.5);
+}
+
+/* ── END CTA ─────────────────────────────────── */
+.end-cta {
+  background: var(--plum);
+  padding: 120px 80px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: center;
+}
+.end-hl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 300; line-height: 1;
+  letter-spacing: -.03em; color: var(--fog);
+}
+.end-hl em { font-style: italic; color: rgba(244,241,238,.4); }
+.end-actions {
+  display: flex; flex-direction: column; gap: 14px;
+  min-width: 220px;
+}
+.btn-fog {
+  display: block; text-align: center;
+  padding: 14px 28px;
+  background: var(--fog); color: var(--plum);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: all .2s;
+}
+.btn-fog:hover { background: var(--ink); color: var(--fog); }
+.btn-ghost-fog {
+  display: block; text-align: center;
+  padding: 14px 28px;
+  border: 1px solid rgba(244,241,238,.25);
+  color: rgba(244,241,238,.7);
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  transition: all .2s;
+}
+.btn-ghost-fog:hover {
+  border-color: var(--fog); color: var(--fog);
+}
+.end-note {
+  font-size: 11px; text-align: center; letter-spacing: .08em;
+  text-transform: uppercase; color: rgba(244,241,238,.25);
+}
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 64px 80px 0;
+}
+.foot-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 64px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.foot-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 600; color: var(--fog);
+  letter-spacing: .02em; margin-bottom: 12px;
+}
+.foot-brand-desc {
+  font-size: 13px; line-height: 1.65; color: rgba(244,241,238,.3);
+  max-width: 280px;
+}
+.foot-col-title {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(244,241,238,.25); margin-bottom: 20px;
+}
+.foot-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.foot-links a {
+  font-size: 13px; color: rgba(244,241,238,.4);
+  transition: color .2s;
+}
+.foot-links a:hover { color: var(--fog); }
+.foot-bottom {
+  padding: 20px 0;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.foot-bottom p {
+  font-size: 11px; letter-spacing: .06em;
+  color: rgba(244,241,238,.18);
+}
+
+/* ── ANIMS ───────────────────────────────────── */
+@keyframes up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: up .5s ease both; }
+.hero-hl      { animation: up .5s .08s ease both; }
+.hero-foot    { animation: up .5s .18s ease both; }
+.hero-side    { animation: up .5s .26s ease both; }
+.hero-band    { animation: up .5s .34s ease both; }
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 1100px) {
+  nav { padding: 0 24px; }
+  .hero-body { grid-template-columns: 1fr; }
+  .hero-side { display: none; }
+  .hero-text { padding: 64px 40px; border-right: none; }
+  .hero-band { grid-template-columns: 1fr 1fr; }
+  .band-item:nth-child(2) { border-right: none; }
+  .section { padding: 80px 40px; }
+  .split { grid-template-columns: 1fr; gap: 48px; }
+  .levels-grid { grid-template-columns: 1fr; border: none; }
+  .level { border-right: none; border-bottom: 1px solid var(--rule); }
+  .tabs-wrap { grid-template-columns: 1fr; }
+  .tab-nav { flex-direction: row; border-right: none; border-bottom: 1px solid var(--rule-l); }
+  .tab-btn.active::after { bottom: 0; top: auto; right: 0; left: 0; width: auto; height: 2px; }
+  .tab-panel { padding: 40px 32px; }
+  .tp-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(2) { border-right: none; }
+  .creds { grid-template-columns: 1fr 1fr; }
+  .cred:nth-child(2) { border-right: none; }
+  .end-cta { grid-template-columns: 1fr; gap: 48px; padding: 80px 40px; }
+  .split.wide, .split.narrow { grid-template-columns: 1fr; }
+  footer { padding: 48px 40px 0; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .quote-block { padding: 80px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-id">
+    <div class="nav-badge">ICFS</div>
+    <span class="nav-name">Council for Future Skills</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#program">Program</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#process">Get Started</a></li>
+    <li><a href="#contact" class="pill">Partner With Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="hero-text">
+      <div>
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-rule"></div>
+          <span>Future Intelligence Certification™</span>
+        </div>
+        <h1 class="hero-hl">
+          The school<br>
+          that teaches<br>
+          <em>what's next</em><br>
+          wins.
+        </h1>
+      </div>
+      <div class="hero-foot">
+        <p class="hero-sub">A globally accredited certification that equips students with AI-era skills — and gives your school a credential no competitor can match.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-main">Apply for Partnership</a>
+          <a href="#program" class="btn-line">See the program <span>↓</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat">
+        <div class="stat-n">10k+</div>
+        <div class="stat-l">Students Enrolled</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">127+</div>
+        <div class="stat-l">Partner Schools</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">70+</div>
+        <div class="stat-l">Industry Experts</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">50+</div>
+        <div class="stat-l">Years of Expertise</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-band">
+    <div class="band-item"><div class="band-dot"></div><span>AI & Digital Literacy</span></div>
+    <div class="band-item"><div class="band-dot"></div><span>Critical Thinking</span></div>
+    <div class="band-item"><div class="band-dot"></div><span>Creativity & Innovation</span></div>
+    <div class="band-item"><div class="band-dot"></div><span>Future Readiness</span></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section light" id="why">
+  <div class="sec-label">
+    <span class="sec-num">01</span>
+    <div class="sec-rule"></div>
+    <span class="sec-tag">The Problem</span>
+  </div>
+  <div class="split wide">
+    <h2 class="sec-hl">
+      Schools are still<br>
+      teaching for a world<br>
+      that <em>no longer exists.</em>
+    </h2>
+    <div class="sec-body">
+      <div class="point">
+        <div class="point-n">01</div>
+        <div>
+          <h3>Curricula built for the past</h3>
+          <p>65% of today's students will work in jobs that haven't been invented yet. Most schools are still preparing them with 2005's playbook.</p>
+        </div>
+      </div>
+      <div class="point">
+        <div class="point-n">02</div>
+        <div>
+          <h3>Parents want proof, not promises</h3>
+          <p>Modern parents ask harder questions at admission. They want visible evidence their child is gaining skills that will matter in the real world.</p>
+        </div>
+      </div>
+      <div class="point">
+        <div class="point-n">03</div>
+        <div>
+          <h3>Academic quality is no longer enough</h3>
+          <p>Being academically strong is no longer a sufficient differentiator. Schools need a credible, visible marker that signals something more.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-block">
+  <div class="q-tag">The Shift</div>
+  <blockquote class="q-text">
+    "AI is not optional anymore.<br>
+    It is <em>the new context</em> in which<br>
+    every subject must be taught."
+  </blockquote>
+</div>
+
+<!-- PROGRAM -->
+<section class="section fog" id="program">
+  <div class="sec-label">
+    <span class="sec-num">02</span>
+    <div class="sec-rule"></div>
+    <span class="sec-tag">The Program</span>
+  </div>
+  <div class="split">
+    <h2 class="sec-hl">
+      Three levels.<br>
+      One complete<br>
+      future education.
+    </h2>
+    <p style="font-size:16px;line-height:1.7;color:rgba(14,8,20,.5);font-weight:400;padding-top:8px;">
+      The Future Intelligence Certification™ is structured across three age-appropriate levels, each building progressively on the last. Students graduate with practical skills, a QR-verified credential, and a measurable advantage for college and career.
+    </p>
+  </div>
+  <div class="levels-grid">
+    <div class="level">
+      <div class="lv-num">3</div>
+      <div class="lv-badge">Explorer</div>
+      <div class="lv-name">Foundation Builder</div>
+      <div class="lv-range">Classes 7 – 8</div>
+      <p class="lv-desc">Building curiosity, creativity and digital confidence through hands-on exploration of the technology-driven world.</p>
+      <div class="lv-feats">
+        <div class="lv-feat">Curiosity &amp; Creativity</div>
+        <div class="lv-feat">Teamwork &amp; Collaboration</div>
+        <div class="lv-feat">Digital World Awareness</div>
+      </div>
+    </div>
+    <div class="level">
+      <div class="lv-num">2</div>
+      <div class="lv-badge">Innovator</div>
+      <div class="lv-name">Critical Thinker</div>
+      <div class="lv-range">Classes 9 – 10</div>
+      <p class="lv-desc">Evaluating information, applying AI tools, and solving real-world problems through hands-on decision-making challenges.</p>
+      <div class="lv-feats">
+        <div class="lv-feat">Critical Thinking</div>
+        <div class="lv-feat">AI Tool Application</div>
+        <div class="lv-feat">Real-World Problem Solving</div>
+      </div>
+    </div>
+    <div class="level">
+      <div class="lv-num">1</div>
+      <div class="lv-badge">Visionary</div>
+      <div class="lv-name">Future Leader</div>
+      <div class="lv-range">Classes 11 – 12</div>
+      <p class="lv-desc">Advanced AI literacy, ethical technology leadership, and career readiness. Built for competitive university applications and the world beyond.</p>
+      <div class="lv-feats">
+        <div class="lv-feat">AI &amp; Ethical Leadership</div>
+        <div class="lv-feat">Problem-Solving at Scale</div>
+        <div class="lv-feat">College &amp; Career Readiness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section dark" id="benefits">
+  <div class="sec-label">
+    <span class="sec-num" style="color:rgba(244,241,238,.3)">03</span>
+    <div class="sec-rule" style="background:var(--rule-l)"></div>
+    <span class="sec-tag" style="color:rgba(244,241,238,.3)">Who Benefits</span>
+  </div>
+  <h2 class="sec-hl">Value that flows<br>in every direction.</h2>
+
+  <div class="tabs-wrap">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('students',this)">
+        <span class="tb-label">For</span>
+        <span class="tb-title">Students</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('parents',this)">
+        <span class="tb-label">For</span>
+        <span class="tb-title">Parents</span>
+      </button>
+    </div>
+
+    <div id="tab-students" class="tab-panel active">
+      <div class="tp-hl">Skills that outlast any exam result.</div>
+      <p class="tp-desc">Students graduate with a globally recognised credential, verified for life, that opens doors well beyond secondary education.</p>
+      <div class="tp-grid">
+        <div class="tp-item"><strong>QR-Verified Certificate</strong><p>A tamper-proof, lifelong credential with a unique student ID. Verifiable instantly by colleges and employers.</p></div>
+        <div class="tp-item"><strong>Real AI Skills</strong><p>Hands-on capability in AI literacy, critical thinking, creativity — skills that rank highest with future employers.</p></div>
+        <div class="tp-item"><strong>College Advantage</strong><p>An ICFS certificate on a university application signals future readiness in a way grades alone cannot.</p></div>
+        <div class="tp-item"><strong>Lifetime Portal Access</strong><p>Permanent access to the ICFS student membership portal and digital badge.</p></div>
+      </div>
+    </div>
+
+    <div id="tab-parents" class="tab-panel">
+      <div class="tp-hl">Proof, not just promises.</div>
+      <p class="tp-desc">Modern parents are more informed than ever. They want visible, verifiable evidence that their child's school is genuinely preparing them for the world ahead.</p>
+      <div class="tp-grid">
+        <div class="tp-item"><strong>Credible Certification</strong><p>A globally structured, QR-verified credential from an international education council. Not a participation trophy.</p></div>
+        <div class="tp-item"><strong>Real Skill Development</strong><p>AI literacy, problem-solving, leadership. Skills parents know matter for careers — not just marks.</p></div>
+        <div class="tp-item"><strong>A Worthwhile Investment</strong><p>Lifetime credential access that stays valuable long after school — among the highest-return decisions a parent can make.</p></div>
+        <div class="tp-item"><strong>Peace of Mind</strong><p>The reassurance that their child's school is looking beyond the textbook, toward the world that actually awaits.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS STRIP -->
+<div class="creds" style="background:var(--bone)">
+  <div class="cred"><div class="cred-icon">📜</div><div class="cred-title">QR-Protected Certificates</div><p class="cred-desc">Every certificate carries a unique student ID. Tamper-proof. Valid for life. Verifiable instantly.</p></div>
+  <div class="cred"><div class="cred-icon">🌐</div><div class="cred-title">Lifetime Portal Access</div><p class="cred-desc">Students access verified credentials and digital badge permanently through the ICFS portal.</p></div>
+  <div class="cred"><div class="cred-icon">🎓</div><div class="cred-title">Global Recognition</div><p class="cred-desc">A certification structure built for credibility — recognised wherever the student's journey takes them next.</p></div>
+</div>
+
+<!-- WHAT'S INCLUDED -->
+<section class="section light" id="included">
+  <div class="sec-label">
+    <span class="sec-num">04</span>
+    <div class="sec-rule"></div>
+    <span class="sec-tag">What's Included</span>
+  </div>
+  <div class="split narrow">
+    <div>
+      <h2 class="sec-hl" style="margin-bottom:32px;">A complete<br>program.<br>Fully managed.</h2>
+      <p style="font-size:16px;line-height:1.7;color:rgba(14,8,20,.5);margin-bottom:40px;">ICFS manages curriculum, assessment, certification, and onboarding from start to finish — so the program runs smoothly without disrupting the school day.</p>
+      <a href="#contact" class="btn-main" style="display:inline-block;">Apply for Partnership</a>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:24px;">Program Inclusions</div>
+      <div class="inclusion-list">
+        <div class="incl">
+          <div class="incl-tick">✓</div>
+          <div><strong>Complete Curriculum &amp; Assessment</strong><p>All lesson modules, student testing, and certificate management handled by ICFS.</p></div>
+        </div>
+        <div class="incl">
+          <div class="incl-tick">✓</div>
+          <div><strong>Online Platform Access</strong><p>Student portal access, plus lifetime QR credential verification for every enrolled student.</p></div>
+        </div>
+        <div class="incl">
+          <div class="incl-tick">✓</div>
+          <div><strong>Marketing &amp; Launch Support</strong><p>Parent communication tools, launch materials, and dedicated onboarding support.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section fog" id="process">
+  <div class="sec-label">
+    <span class="sec-num">05</span>
+    <div class="sec-rule"></div>
+    <span class="sec-tag">Getting Started</span>
+  </div>
+  <h2 class="sec-hl">From conversation<br>to accredited partner<br>in four steps.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-title">Express Interest</div>
+      <p class="step-desc">Tell us about your school and goals. We'll walk you through the program and how it fits into your academic calendar.</p>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-title">Sign the Agreement</div>
+      <p class="step-desc">Finalise the partnership agreement with our team. Clear terms. Our team walks you through every clause.</p>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-title">Receive Your Kit</div>
+      <p class="step-desc">Your ICFS Partner School Kit arrives: branding assets, enrollment materials, portal access — everything ready.</p>
+      <div class="step-connector"></div>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-title">Launch & Earn</div>
+      <p class="step-desc">Plan your program launch with ICFS support. Parent sessions, student onboarding, accredited status activated.</p>
+    </div>
+  </div>
+</section>
+
+<!-- END CTA -->
+<section class="end-cta" id="contact">
+  <h2 class="end-hl">
+    Give your students<br>
+    the intelligence<br>
+    to lead <em>the future.</em>
+  </h2>
+  <div class="end-actions">
+    <a href="mailto:partner@icfs.org" class="btn-fog">Apply for Partnership</a>
+    <a href="tel:+91" class="btn-ghost-fog">Schedule a Call</a>
+    <p class="end-note">Limited slots per region</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand-name">International Council for Future Skills</div>
+      <p class="foot-brand-desc">Preparing students for the world that actually awaits them. One accredited school at a time.</p>
+    </div>
+    <div>
+      <div class="foot-col-title">Program</div>
+      <ul class="foot-links">
+        <li><a href="#program">The Certification</a></li>
+        <li><a href="#program">Program Levels</a></li>
+        <li><a href="#benefits">For Students</a></li>
+        <li><a href="#benefits">For Parents</a></li>
+        <li><a href="#included">What's Included</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Partner</div>
+      <ul class="foot-links">
+        <li><a href="#process">How to Apply</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Partner Schools</a></li>
+        <li><a href="#">Download Prospectus</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 International Council for Future Skills (ICFS)</p>
+    <p>Future Intelligence Certification™ is a registered trademark of ICFS</p>
+  </div>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
